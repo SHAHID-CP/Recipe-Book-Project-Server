@@ -30,7 +30,6 @@ async function run() {
 
         app.post('/recipe', async(req,res)=>{
             const newRecipe = req.body;
-            console.log(newRecipe);
             const dbresult= await recipeCollection.insertOne(newRecipe);
             res.send(dbresult);
         })
