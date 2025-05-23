@@ -35,6 +35,14 @@ async function run() {
             res.send(dbresult);
         })
 
+        app.get('/recipe/:id', async(req,res)=>{
+            const id = req.params.id;
+            const query = {_id: new ObjectId(id)};
+            
+            const dbresult= await recipeCollection.findOne(query);
+            res.send(dbresult);
+        })
+
         app.post('/recipe', async(req,res)=>{
             const newRecipe = req.body;
             const dbresult= await recipeCollection.insertOne(newRecipe);
