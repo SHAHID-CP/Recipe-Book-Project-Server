@@ -27,6 +27,13 @@ async function run() {
 
         const database=client.db('recipeDb');
         const recipeCollection= database.collection('recipe');
+        
+
+        app.get('/recipe', async(req,res)=>{
+            const cursor =recipeCollection.find();
+            const dbresult= await cursor.toArray();
+            res.send(dbresult);
+        })
 
         app.post('/recipe', async(req,res)=>{
             const newRecipe = req.body;
