@@ -53,14 +53,16 @@ async function run() {
 
         app.put('/recipe/:id', async (req,res) => {
             const id = req.params.id;
-            const query = {_id: new ObjectId(id)};
+            const filter = {_id: new ObjectId(id)};
             const recipe= req.body;
+            
+            const option={ upsert: true}
             const updatedoc={
                 $set : recipe
             }
             
-            const option={upsert:true}
-            const dbresult= await recipeCollection.updateOne(query,updatedoc,option);
+            
+            const dbresult= await recipeCollection.updateOne(filter,updatedoc,option);
             res.send(dbresult);
         })
 
