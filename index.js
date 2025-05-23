@@ -49,6 +49,21 @@ async function run() {
             res.send(dbresult);
         })
 
+        
+
+        app.put('/recipe/:id', async (req,res) => {
+            const id = req.params.id;
+            const query = {_id: new ObjectId(id)};
+            const recipe= req.body;
+            const updatedoc={
+                $set : recipe
+            }
+            
+            const option={upsert:true}
+            const dbresult= await recipeCollection.updateOne(query,updatedoc,option);
+            res.send(dbresult);
+        })
+
         app.delete('/recipe/:id', async (req,res) => {
             const id = req.params.id;
             const query = {_id: new ObjectId(id)};
