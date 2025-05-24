@@ -35,11 +35,28 @@ async function run() {
             res.send(dbresult);
         })
 
+        app.get('/recipe/sort', async(req,res)=>{
+            const cursor =recipeCollection.find().sort({likecount:-1});
+            const dbresult= await cursor.toArray();
+            res.send(dbresult);
+        })
+
         app.get('/recipe/:id', async(req,res)=>{
             const id = req.params.id;
             const query = {_id: new ObjectId(id)};
             
             const dbresult= await recipeCollection.findOne(query);
+            res.send(dbresult);
+        })
+
+        app.get('/user', async(req,res)=>{
+            const email =req.query.email;
+            if (!email) {
+                return res.status(400).json({ error: "Email is required" });
+            }
+
+            const cursor= recipeCollection.find({ ownerEmail: email });
+            const dbresult= await cursor.toArray();
             res.send(dbresult);
         })
 
@@ -55,7 +72,7 @@ async function run() {
             const id = req.params.id;
             const filter = {_id: new ObjectId(id)};
             const recipe= req.body;
-            
+
             const option={ upsert: true}
             const updatedoc={
                 $set : recipe
